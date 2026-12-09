@@ -1,0 +1,14 @@
+<div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-body text-center p-4">
+        <i class="fas fa-trash-alt fa-2x text-danger mb-3"></i>
+        <h2 class="h5">{{ titulo() }}</h2>
+        <p class="text-muted">{{ mensaje() }}</p>
+        <button type="button" class="btn btn-light me-2" (click)="cancelar.emit()">Cancelar</button>
+        <button type="button" class="btn btn-danger" (click)="confirmar.emit()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop show"></div>
