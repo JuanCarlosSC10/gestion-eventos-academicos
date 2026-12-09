@@ -30,7 +30,7 @@
 
       <ul class="list-unstyled text-secondary mb-0">
         <li class="mb-1">
-          <i class="far fa-clock fa-fw me-2"></i>{{ e.fecha | date: 'dd/MM/yyyy, h:mm a' }}
+          <i class="far fa-clock fa-fw me-2"></i>{{ e.fecha | date: "dd/MM/yyyy, HH:mm" }} horas
         </li>
         <li><i class="fas fa-map-marker-alt fa-fw me-2"></i>{{ e.lugar }}</li>
       </ul>
@@ -70,7 +70,7 @@
       } @else {
         <div class="table-responsive">
           <table class="table align-middle mb-0">
-            <thead>
+            <thead class="table-dark">
               <tr>
                 <th>Nombre</th>
                 <th>Correo</th>

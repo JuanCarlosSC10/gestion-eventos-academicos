@@ -1,19 +1,49 @@
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
   <div>
-    <h1 class="h3 fw-bold mb-1">Eventos</h1>
+    <h1 class="h2 fw-bold text-dark mb-1">Eventos académicos</h1>
     <p class="text-muted mb-0">Conferencias, talleres y seminarios de la universidad</p>
   </div>
-  <a class="btn btn-primary" routerLink="/eventos/nuevo">
+  <a class="btn btn-primary fw-semibold px-3 py-2" routerLink="/eventos/nuevo">
     <i class="fas fa-plus me-2"></i>Nuevo evento
   </a>
 </div>
 
-<div class="input-group mb-4">
-  <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
-  <input #caja type="search" class="form-control" placeholder="Buscar por nombre, tipo o lugar"
-    aria-label="Buscar eventos" (keyup.enter)="cargarEventos(caja.value)">
-  <button type="button" class="btn btn-primary" (click)="cargarEventos(caja.value)">Buscar</button>
+<div class="bg-white border rounded-3 p-2 mb-4 d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+  <div class="input-group flex-grow-1">
+    <span class="input-group-text bg-transparent border-0 text-muted">
+      <i class="fas fa-search"></i>
+    </span>
+    <input #caja type="search" class="form-control border-0 shadow-none" aria-label="Buscar eventos"
+      placeholder="Busca por nombre, tipo o lugar" (input)="escribir(caja.value)">
+  </div>
+
+
+  <hr class="my-0 mx-2 d-lg-none text-secondary opacity-25">
+
+  <div class="d-flex flex-wrap flex-lg-nowrap align-items-center gap-1 px-2 py-1 py-lg-0">
+    <button type="button"
+      class="btn btn-sm rounded-pill px-3 flex-shrink-0"
+      [class.btn-primary]="tipoSeleccionado() === 'Todos'"
+      [class.btn-light]="tipoSeleccionado() !== 'Todos'"
+      [class.text-muted]="tipoSeleccionado() !== 'Todos'"
+      (click)="seleccionarTipo('Todos')">
+      Todos
+    </button>
+
+    @for (tipo of tipos; track tipo) {
+      <button type="button"
+        class="btn btn-sm rounded-pill px-3 flex-shrink-0"
+        [class.btn-primary]="tipoSeleccionado() === tipo"
+        [class.btn-light]="tipoSeleccionado() !== tipo"
+        [class.text-muted]="tipoSeleccionado() !== tipo"
+        (click)="seleccionarTipo(tipo)">
+        {{ tipo }}
+      </button>
+    }
+  </div>
 </div>
+
 @if (mensaje()) {
   <app-alerta tipo="success" [mensaje]="mensaje()" />
 }
@@ -23,14 +53,18 @@
 
 @if (cargando()) {
   <app-cargando />
-} @else if (eventos().length === 0 && !error()) {
-  <div class="text-center text-muted py-5">
+} @else if (eventosFiltrados().length === 0 && !error()) {
+  <div class="text-center text-muted py-5 bg-white border rounded-3">
     <i class="far fa-calendar-times fa-3x mb-3"></i>
-    <p>No se encontraron eventos.</p>
+    @if (busqueda() || tipoSeleccionado() !== 'Todos') {
+      <p class="mb-0">No hay eventos que coincidan con el filtro actual.</p>
+    } @else {
+      <p class="mb-0">Todavía no hay eventos registrados.</p>
+    }
   </div>
 } @else {
   <div class="row g-4">
-    @for (evento of eventos(); track evento.id) {
+    @for (evento of eventosFiltrados(); track evento.id) {
       <div class="col-12 col-md-6 col-lg-4">
         <app-tarjeta-evento [evento]="evento" (eliminar)="eventoAEliminar.set($event)" />
       </div>
@@ -40,6 +74,6 @@
 
 @if (eventoAEliminar(); as evento) {
   <app-modal-confirmacion titulo="¿Eliminar evento?"
-    [mensaje]="'Se eliminará «' + evento.nombre + '» con sus inscripciones.'"
+    [mensaje]="'Se eliminará ' + evento.nombre + ' con sus inscripciones.'"
     (confirmar)="eliminar()" (cancelar)="eventoAEliminar.set(null)" />
 }

@@ -9,14 +9,14 @@
     <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
       <div class="mb-3">
         <label for="nombre" class="form-label">Nombre</label>
-        <input id="nombre" class="form-control" formControlName="nombre"
+        <input id="nombre" class="form-control" formControlName="nombre" placeholder="Ej. Ana Torres"
           [class.is-invalid]="esInvalido('nombre')">
         <div class="invalid-feedback">Ingresa el nombre (máximo 100 caracteres).</div>
       </div>
 
       <div class="mb-3">
         <label for="correo" class="form-label">Correo</label>
-        <input id="correo" type="email" class="form-control" formControlName="correo"
+        <input id="correo" type="email" class="form-control" formControlName="correo" placeholder="nombre@correo.com"
           [class.is-invalid]="esInvalido('correo')">
         <div class="invalid-feedback">Ingresa un correo válido.</div>
       </div>
