@@ -1,9 +1,14 @@
 using EventosApi.Data;
 using Microsoft.EntityFrameworkCore;
+using EventosApi.Services;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
+
 builder.Services.AddOpenApi();
 
 // conexión a SQL Server
@@ -17,6 +22,8 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod()));
 
+builder.Services.AddScoped<IEventoService, EventoService>();
+
 var app = builder.Build();
 
 // crea la base de datos y las tablas si no existen
@@ -29,6 +36,7 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Eventos API"));
 }
 
 app.UseCors();
