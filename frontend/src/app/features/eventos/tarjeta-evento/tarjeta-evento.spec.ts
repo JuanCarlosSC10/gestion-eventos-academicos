@@ -1,22 +1,42 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { render, screen, fireEvent } from '@testing-library/angular';
+import { provideRouter } from '@angular/router';
 import { TarjetaEvento } from './tarjeta-evento';
+import { Evento } from '../../../core/models/evento';
 
 describe('TarjetaEvento', () => {
-  let component: TarjetaEvento;
-  let fixture: ComponentFixture<TarjetaEvento>;
+  const mockEvento: Evento = {
+    id: 1,
+    nombre: 'Taller de Backend',
+    descripcion: 'API REST con .NET 10',
+    fechaHora: '2026-12-15T10:30:00',
+    lugar: 'Auditorio Principal',
+    tipo: 'Taller',
+    totalInscritos: 4,
+  };
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [TarjetaEvento],
-    }).compileComponents();
+  it('debe mostrar los datos del evento correctamente', async () => {
+    await render(TarjetaEvento, {
+      providers: [provideRouter([])],
+      componentInputs: { evento: mockEvento },
+    });
 
-    fixture = TestBed.createComponent(TarjetaEvento);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    expect(screen.getByText('Taller de Backend')).toBeInTheDocument();
+    expect(screen.getByText('Taller')).toBeInTheDocument();
+    expect(screen.getByText(/Auditorio Principal/)).toBeInTheDocument();
+    expect(screen.getByText(/4 inscritos/)).toBeInTheDocument();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('debe emitir el evento al hacer clic en el botón eliminar', async () => {
+    const onEliminar = jest.fn();
+
+    await render(TarjetaEvento, {
+      providers: [provideRouter([])],
+      componentInputs: { evento: mockEvento },
+      componentOutputs: { eliminar: { emit: onEliminar } as any },
+    });
+
+    const botones = screen.getAllByRole('button');
+    fireEvent.click(botones[botones.length - 1]);
+    expect(onEliminar).toHaveBeenCalledWith(mockEvento);
   });
 });
