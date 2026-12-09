@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/eventos" (click)="cerrarMenu()">
+      <i class="fas fa-calendar-alt text-primary me-2"></i>Eventos Académicos
+    </a>
+
+    <button class="navbar-toggler" type="button" aria-label="Abrir menú"
+      [attr.aria-expanded]="menuAbierto()" (click)="alternarMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuAbierto()">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/eventos" routerLinkActive="active fw-bold"
+            (click)="cerrarMenu()">
+            <i class="fas fa-calendar-day me-1"></i>Eventos
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/participantes" routerLinkActive="active fw-bold"
+            (click)="cerrarMenu()">
+            <i class="fas fa-users me-1"></i>Participantes
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
