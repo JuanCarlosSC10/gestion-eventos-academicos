@@ -1,7 +1,8 @@
-<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom">
+<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom sticky-top">
   <div class="container">
-    <a class="navbar-brand fw-bold" routerLink="/eventos" (click)="cerrarMenu()">
-      <i class="fas fa-calendar-alt text-primary me-2"></i>Eventos Académicos
+    <a class="navbar-brand d-flex align-items-center fw-bold" routerLink="/eventos" (click)="cerrarMenu()">
+      <img src="uc_logo.png" alt="Universidad Continental" height="36" class="me-2">
+      <span class="d-none d-sm-inline">Eventos Académicos de la U. Continental</span>
     </a>
 
     <button class="navbar-toggler" type="button" aria-label="Abrir menú"

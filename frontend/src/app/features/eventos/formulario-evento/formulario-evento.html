@@ -18,7 +18,7 @@
             <div class="row g-3">
               <div class="col-12">
                 <label for="nombre" class="form-label">Nombre</label>
-                <input id="nombre" class="form-control" formControlName="nombre"
+                <input id="nombre" class="form-control" formControlName="nombre" placeholder="Ej. Taller de Backend"
                   [class.is-invalid]="esInvalido('nombre')">
                 <div class="invalid-feedback">Ingresa el nombre (máximo 100 caracteres).</div>
               </div>
@@ -44,14 +44,14 @@
 
               <div class="col-12">
                 <label for="lugar" class="form-label">Lugar</label>
-                <input id="lugar" class="form-control" formControlName="lugar"
+                <input id="lugar" class="form-control" formControlName="lugar" placeholder="Ej. Auditorio principal"
                   [class.is-invalid]="esInvalido('lugar')">
                 <div class="invalid-feedback">Ingresa el lugar (máximo 100 caracteres).</div>
               </div>
 
               <div class="col-12">
                 <label for="descripcion" class="form-label">Descripción (opcional)</label>
-                <textarea id="descripcion" rows="3" class="form-control" formControlName="descripcion"
+                <textarea id="descripcion" rows="3" class="form-control" formControlName="descripcion" placeholder="Ej. En el evento se vera temas como ..."
                   [class.is-invalid]="esInvalido('descripcion')"></textarea>
                 <div class="invalid-feedback">Máximo 500 caracteres.</div>
               </div>

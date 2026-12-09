@@ -8,7 +8,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './navbar.css'
 })
 export class Navbar {
-  // para el menú en celular
   menuAbierto = signal(false);
 
   alternarMenu() {

@@ -1,24 +1,70 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "@fortawesome/fontawesome-free/css/all.min.css";
 
-
-body { background-color: #f4f6fb; }
-
-.card { border: 0; border-radius: 1rem; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07); }
-.btn, .form-control, .form-select { border-radius: 0.6rem; }
-
-/* color principal */
-.text-primary { color: #4f46e5 !important; }
-.bg-primary { background-color: #4f46e5 !important; }
-.btn-primary {
-  --bs-btn-bg: #4f46e5;
-  --bs-btn-border-color: #4f46e5;
-  --bs-btn-hover-bg: #4338ca;
-  --bs-btn-hover-border-color: #4338ca;
-  --bs-btn-active-bg: #3730a3;
-  --bs-btn-active-border-color: #3730a3;
+:root {
+  --color-principal: #0c3a72;
+  --color-principal-hover: #082952;
+  --color-suave: #eef3f9;
+  --color-borde: #e5e7eb;
 }
 
-/* menú */
-.navbar .navbar-nav .nav-link { padding-inline: 0.9rem; border-radius: 0.6rem; }
-.navbar .navbar-nav .nav-link.active { background-color: #eef2ff; color: #4f46e5; }
+body {
+  background-color: #fafafa;
+  color: #111827;
+}
+
+/* Tarjetas planas con borde fino, sin sombras pesadas */
+.card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.btn, .form-control, .form-select {
+  border-radius: 0.5rem;
+}
+
+/* Azul institucional sólido */
+.text-primary { color: var(--color-principal) !important; }
+.bg-primary { background-color: var(--color-principal) !important; }
+
+.btn-primary {
+  --bs-btn-bg: var(--color-principal);
+  --bs-btn-border-color: var(--color-principal);
+  --bs-btn-hover-bg: var(--color-principal-hover);
+  --bs-btn-hover-border-color: var(--color-principal-hover);
+  --bs-btn-active-bg: var(--color-principal-hover);
+  --bs-btn-active-border-color: var(--color-principal-hover);
+}
+
+/* Navbar minimalista con línea inferior en la ruta activa */
+.navbar .navbar-nav .nav-link {
+  padding: 0.5rem 0.75rem;
+  color: #6b7280;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+
+.navbar .navbar-nav .nav-link.active {
+  color: var(--color-principal);
+  font-weight: 600;
+  border-bottom-color: var(--color-principal);
+  background-color: transparent;
+}
+
+/* Efecto sutil en tarjetas de eventos */
+.tarjeta {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.fecha-caja {
+  background-color: var(--color-suave);
+  color: var(--color-principal);
+  min-width: 3.75rem;
+}

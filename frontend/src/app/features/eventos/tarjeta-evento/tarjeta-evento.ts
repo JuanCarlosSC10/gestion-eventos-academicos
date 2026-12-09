@@ -12,7 +12,6 @@ export class TarjetaEvento {
   evento = input.required<Evento>();
   eliminar = output<Evento>();
 
-  // un color para cada tipo
   colores: Record<string, string> = {
     'Académico': 'bg-primary',
     'Conferencia': 'bg-success',

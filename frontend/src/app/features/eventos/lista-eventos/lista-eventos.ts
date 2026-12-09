@@ -1,6 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { Evento } from '../../../core/models/evento';
+import { Subject, Subscription, debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { Evento, TIPOS_EVENTO } from '../../../core/models/evento';
 import { EventoService } from '../../../core/services/evento.service';
 import { Alerta } from '../../../shared/alerta/alerta';
 import { Cargando } from '../../../shared/cargando/cargando';
@@ -14,22 +16,57 @@ import { TarjetaEvento } from '../tarjeta-evento/tarjeta-evento';
 })
 export class ListaEventos implements OnInit {
   private eventoService = inject(EventoService);
+  private destroyRef = inject(DestroyRef);
+
+  readonly tipos = TIPOS_EVENTO;
 
   eventos = signal<Evento[]>([]);
+  tipoSeleccionado = signal<string>('Todos');
   cargando = signal(true);
   error = signal('');
   mensaje = signal<string>(history.state?.mensaje ?? '');
   eventoAEliminar = signal<Evento | null>(null);
+  busqueda = signal('');
+
+
+  eventosFiltrados = computed(() => {
+    const tipo = this.tipoSeleccionado();
+    if (tipo === 'Todos') return this.eventos();
+    return this.eventos().filter(e => e.tipo === tipo);
+  });
+
+  private escritura = new Subject<string>();
+  private peticion?: Subscription;
 
   ngOnInit() {
+    this.escritura
+      .pipe(
+        map(texto => (texto.trim().length < 2 ? '' : texto.trim())),
+        debounceTime(300),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(texto => {
+        this.busqueda.set(texto);
+        this.cargarEventos();
+      });
+
     this.cargarEventos();
   }
 
-  cargarEventos(buscar = '') {
-    this.cargando.set(true);
+  escribir(texto: string) {
+    this.escritura.next(texto);
+  }
+
+  seleccionarTipo(tipo: string) {
+    this.tipoSeleccionado.set(tipo);
+  }
+
+  cargarEventos() {
+    this.peticion?.unsubscribe();
     this.error.set('');
 
-    this.eventoService.listar(buscar).subscribe({
+    this.peticion = this.eventoService.listar(this.busqueda()).subscribe({
       next: eventos => {
         this.eventos.set(eventos);
         this.cargando.set(false);
