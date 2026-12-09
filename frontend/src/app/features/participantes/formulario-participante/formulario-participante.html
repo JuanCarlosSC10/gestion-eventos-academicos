@@ -1,0 +1,41 @@
+<div class="card">
+  <div class="card-body p-4">
+    <h2 class="h5 fw-bold mb-3">Nuevo participante</h2>
+
+    @if (error()) {
+      <app-alerta [mensaje]="error()" />
+    }
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input id="nombre" class="form-control" formControlName="nombre"
+          [class.is-invalid]="esInvalido('nombre')">
+        <div class="invalid-feedback">Ingresa el nombre (máximo 100 caracteres).</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="correo" class="form-label">Correo</label>
+        <input id="correo" type="email" class="form-control" formControlName="correo"
+          [class.is-invalid]="esInvalido('correo')">
+        <div class="invalid-feedback">Ingresa un correo válido.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="tipo" class="form-label">Tipo</label>
+        <select id="tipo" class="form-select" formControlName="tipo"
+          [class.is-invalid]="esInvalido('tipo')">
+          <option value="" disabled>Selecciona un tipo</option>
+          @for (tipo of tipos; track tipo) {
+            <option [value]="tipo">{{ tipo }}</option>
+          }
+        </select>
+        <div class="invalid-feedback">Selecciona estudiante o docente.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="guardando()">
+        <i class="fas fa-user-plus me-2"></i>{{ guardando() ? 'Guardando...' : 'Registrar' }}
+      </button>
+    </form>
+  </div>
+</div>
