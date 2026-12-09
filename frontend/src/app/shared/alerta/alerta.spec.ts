@@ -1,22 +1,22 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { render, screen } from '@testing-library/angular';
 import { Alerta } from './alerta';
 
 describe('Alerta', () => {
-  let component: Alerta;
-  let fixture: ComponentFixture<Alerta>;
+  it('debe mostrar el mensaje y la clase alert-danger por defecto', async () => {
+    await render(Alerta, {
+      componentInputs: { mensaje: 'Error al guardar el evento' },
+    });
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Alerta],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Alerta);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    const alerta = screen.getByRole('alert');
+    expect(alerta).toHaveTextContent('Error al guardar el evento');
+    expect(alerta).toHaveClass('alert-danger');
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('debe aplicar la clase alert-success cuando tipo es success', async () => {
+    await render(Alerta, {
+      componentInputs: { mensaje: 'Evento guardado', tipo: 'success' },
+    });
+
+    expect(screen.getByRole('alert')).toHaveClass('alert-success');
   });
 });

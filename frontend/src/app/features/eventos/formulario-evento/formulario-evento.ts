@@ -19,7 +19,7 @@ export class FormularioEvento implements OnInit {
   private router = inject(Router);
 
   tipos = TIPOS_EVENTO;
-  id = 0; // 0 significa evento nuevo
+  id = 0; 
   cargando = signal(false);
   guardando = signal(false);
   error = signal('');
