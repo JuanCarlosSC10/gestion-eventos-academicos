@@ -23,6 +23,8 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod()));
 
 builder.Services.AddScoped<IEventoService, EventoService>();
+builder.Services.AddScoped<IParticipanteService, ParticipanteService>();
+builder.Services.AddScoped<IInscripcionService, InscripcionService>();
 
 var app = builder.Build();
 
